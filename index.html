@@ -1,0 +1,93 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Live Weather Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <main class="container">
+
+        <header>
+            <h1>🌤 Weather Telemetry</h1>
+            <p>Real-time weather updates around the world</p>
+        </header>
+
+        <section class="search-box">
+            <input
+                type="text"
+                id="cityInput"
+                placeholder="Search any city... (e.g. Ahmedabad)"
+            >
+            <button id="searchBtn" onclick="getWeather()">
+                Search
+            </button>
+        </section>
+
+        <div id="loading" class="loading hidden">
+            <div class="spinner"></div>
+            <p>Fetching live weather data...</p>
+        </div>
+
+        <div id="error" class="error hidden"></div>
+
+        <section id="weatherContent" class="hidden">
+
+            <div class="current-weather">
+                <div class="location">
+                    <h2 id="cityName">City</h2>
+                    <p id="currentDate"></p>
+                </div>
+
+                <div class="main-weather">
+                    <img id="weatherIcon" src="" alt="Weather icon">
+                    <div>
+                        <h1 id="temperature">--°C</h1>
+                        <p id="description">Weather condition</p>
+                    </div>
+                </div>
+
+                <div class="weather-details">
+
+                    <div class="detail-card">
+                        <span>💧 Humidity</span>
+                        <h3 id="humidity">--%</h3>
+                    </div>
+
+                    <div class="detail-card">
+                        <span>💨 Wind Speed</span>
+                        <h3 id="wind">-- km/h</h3>
+                    </div>
+
+                    <div class="detail-card">
+                        <span>🌡 Pressure</span>
+                        <h3 id="pressure">-- hPa</h3>
+                    </div>
+
+                    <div class="detail-card">
+                        <span>👁 Visibility</span>
+                        <h3 id="visibility">-- km</h3>
+                    </div>
+
+                </div>
+            </div>
+
+            <section class="forecast-section">
+                <h2>5-Day Weather Forecast</h2>
+                <div id="forecast" class="forecast-grid"></div>
+            </section>
+
+        </section>
+
+        <footer>
+            <p>Weather data powered by OpenWeatherMap API</p>
+        </footer>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
